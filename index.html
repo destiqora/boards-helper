@@ -26,6 +26,10 @@ $('subjects').append(...S.map(s=>btn(s,()=>{sub=s;$('subjects').hidden=true;$('s
 $('back').onclick=()=>{$('study').hidden=true;$('subjects').hidden=false};
 $('lang').onchange=()=>show();
 const card=t=>{const a=document.createElement('article');a.textContent=t;return a};
+function chapters(items,l){const g={};items.forEach(q=>(g[Number(q.chapter)||0]??=[]).push(q));
+ return Object.keys(g).sort((a,b)=>a-b).map(n=>{const d=document.createElement('details'),h=document.createElement('summary');
+  h.textContent=(n>0?(l==='hi'?'अध्याय ':'Chapter ')+n:(l==='hi'?'अन्य':'Other'))+' ('+g[n].length+')';
+  d.append(h,...g[n].map(q=>card(l==='hi'?`प्र. ${q.q_hi}\nउ. ${q.a_hi}`:`Q. ${q.q_en}\nAns. ${q.a_en}`)));return d})}
 async function show(){
  $('types').replaceChildren(...Object.keys(T).map(k=>btn(T[k],()=>{type=k;show()},k===type)));
  const list=$('list'),key=sub+type,only={'हिन्दी':'hi','संस्कृत':'hi','English':'en'}[sub],l=only||$('lang').value;$('lang').hidden=!!only;list.replaceChildren();
@@ -33,7 +37,7 @@ async function show(){
  if(!me||!me.premium){list.append(card('Questions dekhne ke liye login karke purchase code dalo (👤).'));return}
  try{cache[key]=cache[key]||(await db.collection('content').where('cls','==',me.course).where('subject','==',sub).where('type','==',type).get()).docs.map(d=>d.data());
   if(key!==sub+type)return;
-  list.replaceChildren(...(cache[key].length?cache[key].map(q=>card(l==='hi'?`प्र. ${q.q_hi}\nउ. ${q.a_hi}`:`Q. ${q.q_en}\nAns. ${q.a_en}`)):[card('Jald aa raha hai')]))}catch(e){list.append(card(e.message))}}
+  list.replaceChildren(...(cache[key].length?chapters(cache[key],l):[card('Jald aa raha hai')]))}catch(e){list.append(card(e.message))}}
 const ref=()=>db.collection('users').doc(auth.currentUser.uid);
 let dev='';try{dev=store.dev||(store.dev=crypto.randomUUID())}catch(e){}
 $('up').onclick=run(async()=>{const name=$('name').value.trim();if(!name)return say('Naam likho');

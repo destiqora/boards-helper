@@ -19,3 +19,4 @@ footer{text-align:center;padding:16px;font:.8rem Kalam,cursive;opacity:.75}
 #wm span{position:absolute;opacity:.2;transform:rotate(-25deg);white-space:nowrap;transition:left .6s,top .6s}
 #list{user-select:none}@media print{body{display:none}}
 .wa{display:block;text-align:center;background:#12713f;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:600}
+summary{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;font-weight:800;cursor:pointer}
