@@ -20,3 +20,4 @@ footer{text-align:center;padding:16px;font:.8rem Kalam,cursive;opacity:.75}
 #list{user-select:none}@media print{body{display:none}}
 .wa{display:block;text-align:center;background:#12713f;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:600}
 summary{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;font-weight:800;cursor:pointer}
+#who{max-width:32vw;line-height:1.2;font-weight:600}#who span,#who small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
