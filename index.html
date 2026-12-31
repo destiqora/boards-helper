@@ -68,7 +68,7 @@ else auth.onAuthStateChanged(async u=>{
   if(!me.deviceId)return ref().update({deviceId:dev});
   if(!boss&&me.deviceId!==dev)return leave('Ye account dusre device par registered hai');
   ['name','email','pass'].forEach(i=>$(i).value='');$('login').hidden=true;$('profile').hidden=$('who').hidden=false;$('admin').hidden=!boss;$('wn').textContent=me.name;$('wid').textContent=me.sid;$('redeem').hidden=me.premium;
-  $('info').textContent=`${me.name}\n${me.email}\nUnique ID: ${me.sid}`;$('wa').href='https://wa.me/917905871201?text=Boards%20Helper%20course%20lena%20hai.%20Meri%20Unique%20ID%3A%20'+me.sid;wm();if(sub)show()},e=>say(e.message))});
+  $('info').textContent=`${me.name}\n${me.email}\nUnique ID: ${me.sid}`;$('wa').href='https://wa.me/918840583727?text=Boards%20Helper%20course%20lena%20hai.%20Meri%20Unique%20ID%3A%20'+me.sid;wm();if(sub)show()},e=>say(e.message))});
 $('use').onclick=run(async()=>{const code=$('code').value.trim().toUpperCase();if(!code)return;
  const c=db.collection('codes').doc(code),d=await c.get().catch(()=>null),b=db.batch();if(!d||!d.exists||d.data().used)return say('Code galat hai ya use ho chuka hai');
  b.update(ref(),{premium:true,course:d.data().course,code});b.update(c,{used:true});await b.commit();say('Course khul gaya')});
