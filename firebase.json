@@ -1,0 +1,1 @@
+{"hosting":{"public":".","ignore":["firebase.json","firestore.rules","SETUP.txt","**/.*"]},"firestore":{"rules":"firestore.rules"}}

@@ -1,0 +1,18 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Admin</title></head><body><main><h1>Admin panel</h1><p id="msg" role="alert"></p>
+<div id="login"><input id="email" type="email" placeholder="Admin email"><input id="pass" type="password" placeholder="Password"><button class="go" id="in">Login</button></div>
+<section id="panel" hidden><input id="sid" placeholder="Student ki 10 digit Unique ID" inputmode="numeric">
+<button class="go" id="gen">Purchase code banao</button><button id="sus">Suspend</button><button id="unsus">Suspend hatao</button><button id="reset">Device reset</button>
+<h2>Questions jodo (JSON list)</h2><textarea id="json" rows="8" placeholder='[{"subject":"Science","type":"short","q_hi":"","a_hi":"","q_en":"","a_en":""}]'></textarea><button class="go" id="add">Save karo</button></section></main>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script><script src="firebase-config.js"></script>
+<script>
+$('in').onclick=run(()=>auth.signInWithEmailAndPassword($('email').value,$('pass').value));
+auth.onAuthStateChanged(u=>{$('panel').hidden=!u;$('login').hidden=!!u});
+async function find(){const d=await db.collection('ids').doc($('sid').value.trim()||'x').get();if(!d.exists)throw Error('ID nahi mili');return d.data().uid}
+const set=v=>run(async()=>{await db.collection('users').doc(await find()).update(v);say('Ho gaya')});
+$('sus').onclick=set({suspended:true});$('unsus').onclick=set({suspended:false});$('reset').onclick=set({deviceId:''});
+$('gen').onclick=run(async()=>{const uid=await find(),A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+ const code=[...crypto.getRandomValues(new Uint8Array(12))].map(n=>A[n%32]).join('');
+ await db.collection('codes').doc(code).set({uid,course:'10',used:false});say('Purchase code: '+code)});
+$('add').onclick=run(async()=>{const list=JSON.parse($('json').value),b=db.batch();
+ list.forEach(q=>b.set(db.collection('content').doc(),{...q,cls:'10'}));await b.commit();say(list.length+' questions save hue')});
+</script></body></html>

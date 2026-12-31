@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Kalam&display=swap');
+:root{color-scheme:light;--bg:#f4f6fd;--card:#fff;--ink:#17204a;--line:#dfe3f5;--a:#3a46c9;--on:#fff;--gold:#b67c12}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1330;--card:#1a2047;--ink:#eef0ff;--line:#30386b;--a:#9aa5ff;--on:#10153a;--gold:#f2c15b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mukta,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border-bottom:2px solid var(--gold)}
+header b{font-size:1.25rem;line-height:1.1;flex:1}header small{display:block;font-weight:400;color:var(--gold);font-size:.75rem}
+main{max-width:640px;margin:auto;padding:16px;min-height:80vh}
+input,select,textarea,button{font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+main input,main select,main textarea,dialog input,dialog button{width:100%;margin:5px 0}
+.go{background:var(--a);color:var(--on);font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{padding:22px;font-weight:800;font-size:1.1rem;border-left:5px solid var(--a)}
+.row{display:flex;gap:8px;margin:10px 0}.row button{flex:1}.row .on{background:var(--a);color:var(--on)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+dialog{width:min(92vw,360px);border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
+footer{text-align:center;padding:16px;font:.8rem Kalam,cursive;opacity:.75}
+#msg,.msg{color:var(--gold);font-weight:600}
+#wm{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+#wm span{position:absolute;opacity:.2;transform:rotate(-25deg);white-space:nowrap;transition:left .6s,top .6s}
+#list{user-select:none}@media print{body{display:none}}
+.wa{display:block;text-align:center;background:#12713f;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:600}
