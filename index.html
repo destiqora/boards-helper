@@ -8,7 +8,7 @@
 <dialog id="box"><p id="msg" role="alert"></p>
 <div id="login"><div class="row"><button id="tin" class="on">Login</button><button id="tup">Naya account</button></div><input id="name" placeholder="Aapka naam" maxlength="40" autocomplete="off" hidden><input id="email" type="email" placeholder="Email" autocomplete="off"><input id="pass" type="password" placeholder="Password" autocomplete="new-password">
 <button class="go" id="in">Login</button><button class="go" id="up" hidden>Account banao</button><button id="forgot">Password bhool gaye</button></div>
-<div id="profile" hidden><p id="info" style="white-space:pre-line"></p><div id="redeem"><p>QR se payment karo, phir WhatsApp par screenshot aur Unique ID bhejo.</p><img src="qr.png" alt="Payment QR" style="width:100%" onerror="this.hidden=true"><a id="wa" class="wa" target="_blank" rel="noopener" href="https://wa.me/918840583727?text=Boards%20Helper%20course%20lena%20hai.%20Meri%20Unique%20ID%3A%20">WhatsApp: 088405 83727 </a><input id="code" placeholder="Purchase code" maxlength="12"><button class="go" id="use">Open Course</button></div><a id="admin" class="wa" href="admin.html" hidden>Admin panel kholo</a><button id="out">Logout</button></div>
+<div id="profile" hidden><p id="info" style="white-space:pre-line"></p><div id="redeem"><p>QR se payment karo, phir WhatsApp par screenshot aur Unique ID bhejo.</p><img src="qr.png" alt="Payment QR" style="width:100%" onerror="this.hidden=true"><a id="wa" class="wa" target="_blank" rel="noopener" href="https://wa.me/917905871201?text=Boards%20Helper%20course%20lena%20hai.%20Meri%20Unique%20ID%3A%20">WhatsApp: 079058 71201</a><input id="code" placeholder="Purchase code" maxlength="12"><button class="go" id="use">Course kholo</button></div><a id="admin" class="wa" href="admin.html" hidden>Admin panel kholo</a><button id="out">Logout</button></div>
 <button id="close">Band karo</button></dialog>
 <footer>Crafted by DestiQora ❤️</footer><div id="wm" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script><script src="firebase-config.js"></script>
@@ -22,7 +22,15 @@ theme(store.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'li
 $('theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('me').onclick=()=>$('box').showModal();$('close').onclick=()=>$('box').close();
 const btn=(t,f,on)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;if(on)b.className='on';return b};
-$('subjects').append(...S.map(s=>btn(s,()=>{sub=s;$('subjects').hidden=$('seo').hidden=true;$('study').hidden=false;$('title').textContent=s;show()})));
+const SS={'History (इतिहास)':['History','history','HISTORY','इतिहास'],
+'Geography (भूगोल)':['Geography','geography','GEOGRAPHY','भूगोल'],
+'Civics (नागरिक शास्त्र)':['Civics','civics','Political Science','Democratic Politics','नागरिक शास्त्र','नागरिकशास्त्र','राजनीति विज्ञान'],
+'Economics (अर्थशास्त्र)':['Economics','economics','ECONOMICS','अर्थशास्त्र'],
+'अन्य (Social Science)':['Social Science','social science','सामाजिक विज्ञान']};
+const pick=s=>{sub=s;$('subjects').hidden=$('seo').hidden=true;$('study').hidden=false;$('title').textContent=s;show()};
+const home=()=>$('subjects').replaceChildren(...S.map(s=>btn(s,()=>s==='Social Science'?social():pick(s))));
+const social=()=>$('subjects').replaceChildren(btn('‹ सभी विषय',home),...Object.keys(SS).map(k=>btn(k,()=>pick(k))));
+home();
 $('back').onclick=()=>{$('study').hidden=true;$('subjects').hidden=$('seo').hidden=false};
 $('lang').onchange=()=>show();
 const card=t=>{const a=document.createElement('article');a.textContent=t;return a};
@@ -35,7 +43,7 @@ async function show(){
  const list=$('list'),key=sub+type,only={'हिन्दी':'hi','संस्कृत':'hi','English':'en'}[sub],l=only||$('lang').value;$('lang').hidden=!!only;list.replaceChildren();
  if(demo){list.append(card(l==='hi'?'नमूना\nप्र. यहाँ प्रश्न दिखेगा\nउ. यहाँ उत्तर दिखेगा':'Sample\nQ. The question appears here\nAns. The answer appears here'));return}
  if(!me||!me.premium){list.append(card('Questions dekhne ke liye login karke purchase code dalo (👤).'));return}
- try{cache[key]=cache[key]||(await db.collection('content').where('cls','==',me.course).where('subject','==',sub).where('type','==',type).get()).docs.map(d=>d.data());
+ try{cache[key]=cache[key]||(await db.collection('content').where('cls','==',me.course).where('subject','in',SS[sub]||[sub]).where('type','==',type).get()).docs.map(d=>d.data());
   if(key!==sub+type)return;
   list.replaceChildren(...(cache[key].length?chapters(cache[key],l):[card('Jald aa raha hai')]))}catch(e){list.append(card(e.message))}}
 const ADMINS=['adityasinghworks1612@gmail.com','at6459125@gmail.com'];
@@ -67,7 +75,7 @@ else auth.onAuthStateChanged(async u=>{
   if(!me.deviceId)return ref().update({deviceId:dev});
   if(!boss&&me.deviceId!==dev)return leave('Ye account dusre device par registered hai');
   ['name','email','pass'].forEach(i=>$(i).value='');$('login').hidden=true;$('profile').hidden=$('who').hidden=false;$('admin').hidden=!boss;$('wn').textContent=me.name;$('wid').textContent=me.sid;$('redeem').hidden=me.premium;
-  $('info').textContent=`${me.name}\n${me.email}\nUnique ID: ${me.sid}`;$('wa').href='https://wa.me/918840583727?text=Boards%20Helper%20course%20lena%20hai.%20Meri%20Unique%20ID%3A%20'+me.sid;wm();if(sub)show()},e=>say(e.message))});
+  $('info').textContent=`${me.name}\n${me.email}\nUnique ID: ${me.sid}`;$('wa').href='https://wa.me/917905871201?text=Boards%20Helper%20course%20lena%20hai.%20Meri%20Unique%20ID%3A%20'+me.sid;wm();if(sub)show()},e=>say(e.message))});
 $('use').onclick=run(async()=>{const code=$('code').value.trim().toUpperCase();if(!code)return;
  const c=db.collection('codes').doc(code),d=await c.get().catch(()=>null),b=db.batch();if(!d||!d.exists||d.data().used)return say('Code galat hai ya use ho chuka hai');
  b.update(ref(),{premium:true,course:d.data().course,code});b.update(c,{used:true});await b.commit();say('Course khul gaya')});
