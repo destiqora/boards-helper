@@ -14,7 +14,7 @@
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script><script src="firebase-config.js"></script>
 <script>
 const demo=firebase.app().options.apiKey==='PASTE';
-const S=['हिन्दी','English','Science','Social Science','Maths','संस्कृत'], T={short:'Short',medium:'Medium',long:'Long'};
+const S=['हिन्दी','English','Science','Social Science','Mathematics','संस्कृत'], T={short:'Short',medium:'Medium',long:'Long'};
 let me=null,stop,sub='',type='short',cache={};
 let store={};try{store=localStorage}catch(e){}
 const theme=t=>{document.documentElement.dataset.theme=t;try{store.theme=t}catch(e){}};
