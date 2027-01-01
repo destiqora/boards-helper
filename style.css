@@ -25,3 +25,4 @@ body{background:radial-gradient(circle at 10% 0,#7c8cff33,transparent 45%),radia
 .glass{background:color-mix(in srgb,var(--card) 68%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:4px 18px;margin:16px 0;box-shadow:0 8px 24px #1b255018}
 .glass h2{font-size:1.15rem;color:var(--a)}.hero{font-size:1.7rem;line-height:1.3;font-weight:800}
 .links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0}.links a{color:var(--a);border:1px solid var(--line);border-radius:99px;padding:6px 14px;text-decoration:none}
+.row{flex-wrap:wrap}.row button{flex:1 1 auto}

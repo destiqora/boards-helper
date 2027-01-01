@@ -8,13 +8,13 @@
 <dialog id="box"><p id="msg" role="alert"></p>
 <div id="login"><div class="row"><button id="tin" class="on">Login</button><button id="tup">Naya account</button></div><input id="name" placeholder="Aapka naam" maxlength="40" autocomplete="off" hidden><input id="email" type="email" placeholder="Email" autocomplete="off"><input id="pass" type="password" placeholder="Password" autocomplete="new-password">
 <button class="go" id="in">Login</button><button class="go" id="up" hidden>Account banao</button><button id="forgot">Password bhool gaye</button></div>
-<div id="profile" hidden><p id="info" style="white-space:pre-line"></p><div id="redeem"><p>QR se payment karo, phir WhatsApp par screenshot aur Unique ID bhejo.</p><img src="qr.png" alt="Payment QR" style="width:100%" onerror="this.hidden=true"><a id="wa" class="wa" target="_blank" rel="noopener" href="https://wa.me/918840583727?text=Boards%20Helper%20course%20lena%20hai.%20Meri%20Unique%20ID%3A%20">WhatsApp: 088405 83727</a><input id="code" placeholder="Purchase code" maxlength="12"><button class="go" id="use">Course kholo</button></div><a id="admin" class="wa" href="admin.html" hidden>Admin panel kholo</a><button id="out">Logout</button></div>
+<div id="profile" hidden><p id="info" style="white-space:pre-line"></p><div id="redeem"><p>QR se payment karo, phir WhatsApp par screenshot aur Unique ID bhejo.</p><img src="qr.png" alt="Payment QR" style="width:100%" onerror="this.hidden=true"><a id="wa" class="wa" target="_blank" rel="noopener" href="https://wa.me/917905871201?text=Boards%20Helper%20course%20lena%20hai.%20Meri%20Unique%20ID%3A%20">WhatsApp: 079058 71201</a><input id="code" placeholder="Purchase code" maxlength="12"><button class="go" id="use">Course kholo</button></div><a id="admin" class="wa" href="admin.html" hidden>Admin panel kholo</a><button id="out">Logout</button></div>
 <button id="close">Band karo</button></dialog>
 <footer>Crafted by DestiQora ❤️</footer><div id="wm" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script><script src="firebase-config.js"></script>
 <script>
 const demo=firebase.app().options.apiKey==='PASTE';
-const S=['हिन्दी','English','Science','Social Science','Mathematics','संस्कृत'], T={short:'Short',medium:'Medium',long:'Long'};
+const S=['हिन्दी','English','Science','Social Science','Maths','संस्कृत'], T={short:'Short',medium:'Medium',long:'Long'};
 let me=null,stop,sub='',type='short',cache={};
 let store={};try{store=localStorage}catch(e){}
 const theme=t=>{document.documentElement.dataset.theme=t;try{store.theme=t}catch(e){}};
@@ -27,7 +27,7 @@ const SS={'History (इतिहास)':['History','history','HISTORY','इत�
 'Civics (नागरिक शास्त्र)':['Civics','civics','Political Science','Democratic Politics','नागरिक शास्त्र','नागरिकशास्त्र','राजनीति विज्ञान'],
 'Economics (अर्थशास्त्र)':['Economics','economics','ECONOMICS','अर्थशास्त्र'],
 'अन्य (Social Science)':['Social Science','social science','सामाजिक विज्ञान']};
-const pick=s=>{sub=s;$('subjects').hidden=$('seo').hidden=true;$('study').hidden=false;$('title').textContent=s;show()};
+const pick=s=>{sub=s;type=SEC[s]?SEC[s][0]:'short';$('subjects').hidden=$('seo').hidden=true;$('study').hidden=false;$('title').textContent=s;show()};
 const home=()=>$('subjects').replaceChildren(...S.map(s=>btn(s,()=>s==='Social Science'?social():pick(s))));
 const social=()=>$('subjects').replaceChildren(btn('‹ सभी विषय',home),...Object.keys(SS).map(k=>btn(k,()=>pick(k))));
 home();
@@ -35,18 +35,23 @@ $('back').onclick=()=>{$('study').hidden=true;$('subjects').hidden=$('seo').hidd
 $('lang').onchange=()=>show();
 const tidy=t=>t.replace(/\\+n/g,'\n').replace(/(^|[।:.]\s*)n(?=\d{1,2}\D)/g,'$1\n').replace(/([ \t])n(?=\d{1,2}[.)])/g,'$1\n').replace(/^\s*#{1,6}\s*/gm,'');
 const card=t=>{const a=document.createElement('article');tidy(t).split('**').forEach((x,i)=>{const e=document.createElement(i%2?'b':'span');e.textContent=x;a.append(e)});return a};
-function chapters(items,l){const g={};items.forEach(q=>(g[Number(q.chapter)||0]??=[]).push(q));
- return Object.keys(g).sort((a,b)=>a-b).map(n=>{const d=document.createElement('details'),h=document.createElement('summary');
-  h.textContent=(n>0?(l==='hi'?'अध्याय ':'Chapter ')+n:(l==='hi'?'अन्य':'Other'))+' ('+g[n].length+')';
-  d.append(h,...g[n].map(q=>card(l==='hi'?`प्र. ${q.q_hi}\nउ. ${q.a_hi}`:`Q. ${q.q_en}\nAns. ${q.a_en}`)));return d})}
+const SEC={'हिन्दी':['गद्य साहित्य का इतिहास','पद्य साहित्य का इतिहास','गद्य खंड','पद्य खंड','लेखक-कवि परिचय','संस्कृत खंड','खंडकाव्य','काव्य सौंदर्य','हिन्दी व्याकरण','संस्कृत व्याकरण','पत्र लेखन','निबंध'],
+'English':['Reading','Writing Skills','Grammar','Translation','First Flight Prose','First Flight Poetry','Footprints Without Feet'],
+'संस्कृत':['गद्य','पद्य','आशुपाठ','व्याकरण','अनुवाद','निबंध']};
+const body=(q,l)=>card(l==='hi'?`प्र. ${q.q_hi}\nउ. ${q.a_hi}`:`Q. ${q.q_en}\nAns. ${q.a_en}`);
+function groups(items,l){const g=new Map();
+ [...items].sort((a,b)=>(a.chapter||0)-(b.chapter||0)).forEach(q=>{const k=q.topic||(q.chapter?(l==='hi'?'अध्याय ':'Chapter ')+q.chapter:'');g.has(k)||g.set(k,[]);g.get(k).push(q)});
+ return [...g].flatMap(([k,list])=>{if(!k)return list.map(q=>body(q,l));const d=document.createElement('details'),h=document.createElement('summary');h.textContent=`${k} (${list.length})`;d.append(h,...list.map(q=>body(q,l)));return [d]})}
 async function show(){
- $('types').replaceChildren(...Object.keys(T).map(k=>btn(T[k],()=>{type=k;show()},k===type)));
- const list=$('list'),key=sub+type,only={'हिन्दी':'hi','संस्कृत':'hi','English':'en'}[sub],l=only||$('lang').value;$('lang').hidden=!!only;list.replaceChildren();
- if(demo){list.append(card(l==='hi'?'नमूना\nप्र. यहाँ प्रश्न दिखेगा\nउ. यहाँ उत्तर दिखेगा':'Sample\nQ. The question appears here\nAns. The answer appears here'));return}
+ const sec=SEC[sub],s=sub,t=type;
+ $('types').replaceChildren(...(sec?[...sec,'अन्य']:Object.keys(T)).map(k=>btn(T[k]||k,()=>{type=k;show()},k===t)));
+ const list=$('list'),key=sec?s:s+t,only={'हिन्दी':'hi','संस्कृत':'hi','English':'en'}[s],l=only||$('lang').value;$('lang').hidden=!!only;list.replaceChildren();
+ if(demo){list.append(card('नमूना: यहाँ प्रश्न-उत्तर दिखेंगे'));return}
  if(!me||!me.premium){list.append(card('Questions dekhne ke liye login karke purchase code dalo (👤).'));return}
- try{cache[key]=cache[key]||(await db.collection('content').where('cls','==',me.course).where('subject','in',SS[sub]||[sub]).where('type','==',type).get()).docs.map(d=>d.data());
-  if(key!==sub+type)return;
-  list.replaceChildren(...(cache[key].length?chapters(cache[key],l):[card('Jald aa raha hai')]))}catch(e){list.append(card(e.message))}}
+ try{if(!cache[key]){let r=db.collection('content').where('cls','==',me.course).where('subject','in',SS[s]||[s]);if(!sec)r=r.where('type','==',t);cache[key]=(await r.get()).docs.map(d=>d.data())}
+  if(s!==sub||t!==type)return;
+  const items=sec?cache[key].filter(q=>t==='अन्य'?!sec.includes(q.section):q.section===t):cache[key];
+  list.replaceChildren(...(items.length?groups(items,l):[card('Jald aa raha hai')]))}catch(e){list.replaceChildren(card(e.message))}}
 const ADMINS=['adityasinghworks1612@gmail.com','at6459125@gmail.com'];
 const mode=n=>{say('');$('name').hidden=$('up').hidden=!n;$('in').hidden=$('forgot').hidden=n;$('tup').className=n?'on':'';$('tin').className=n?'':'on'};
 $('tin').onclick=()=>mode(false);$('tup').onclick=()=>mode(true);
@@ -76,19 +81,8 @@ else auth.onAuthStateChanged(async u=>{
   if(!me.deviceId)return ref().update({deviceId:dev});
   if(!boss&&me.deviceId!==dev)return leave('Ye account dusre device par registered hai');
   ['name','email','pass'].forEach(i=>$(i).value='');$('login').hidden=true;$('profile').hidden=$('who').hidden=false;$('admin').hidden=!boss;$('wn').textContent=me.name;$('wid').textContent=me.sid;$('redeem').hidden=me.premium;
-  $('info').textContent=`${me.name}\n${me.email}\nUnique ID: ${me.sid}`;$('wa').href='https://wa.me/918840583727?text=Boards%20Helper%20course%20lena%20hai.%20Meri%20Unique%20ID%3A%20'+me.sid;wm();if(sub)show()},e=>say(e.message))});
+  $('info').textContent=`${me.name}\n${me.email}\nUnique ID: ${me.sid}`;$('wa').href='https://wa.me/917905871201?text=Boards%20Helper%20course%20lena%20hai.%20Meri%20Unique%20ID%3A%20'+me.sid;wm();if(sub)show()},e=>say(e.message))});
 $('use').onclick=run(async()=>{const code=$('code').value.trim().toUpperCase();if(!code)return;
  const c=db.collection('codes').doc(code),d=await c.get().catch(()=>null),b=db.batch();if(!d||!d.exists||d.data().used)return say('Code galat hai ya use ho chuka hai');
  b.update(ref(),{premium:true,course:d.data().course,code});b.update(c,{used:true});await b.commit();say('Course khul gaya')});
-</script>
-
- 
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PR52PFV4"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-
- 
-</body></html>
+</script></body></html>
