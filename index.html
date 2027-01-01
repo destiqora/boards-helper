@@ -80,4 +80,15 @@ else auth.onAuthStateChanged(async u=>{
 $('use').onclick=run(async()=>{const code=$('code').value.trim().toUpperCase();if(!code)return;
  const c=db.collection('codes').doc(code),d=await c.get().catch(()=>null),b=db.batch();if(!d||!d.exists||d.data().used)return say('Code galat hai ya use ho chuka hai');
  b.update(ref(),{premium:true,course:d.data().course,code});b.update(c,{used:true});await b.commit();say('Course khul gaya')});
-</script></body></html>
+</script>
+
+ 
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PR52PFV4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+ 
+</body></html>
