@@ -2,7 +2,7 @@
 <div id="login"><input id="email" type="email" placeholder="Admin email"><input id="pass" type="password" placeholder="Password"><button class="go" id="in">Login</button></div>
 <section id="panel" hidden><input id="sid" placeholder="Student ki 10 digit Unique ID" inputmode="numeric">
 <button class="go" id="gen">Purchase code banao</button><button id="sus">Suspend</button><button id="unsus">Suspend hatao</button><button id="reset">Device reset</button>
-<h2>Questions jodo (JSON list)</h2><textarea id="json" rows="8" placeholder='[{"subject":"Science","type":"short","q_hi":"","a_hi":"","q_en":"","a_en":""}]'></textarea><button class="go" id="add">Save karo</button></section></main>
+<h2>Questions jodo (JSON list)</h2><textarea id="json" rows="8" placeholder='[{"subject":"Science","type":"short","q_hi":"","a_hi":"","q_en":"","a_en":""}]'></textarea><button class="go" id="add">Save karo</button><button id="dup">Repeated questions hatao</button></section></main>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script><script src="firebase-config.js"></script>
 <script>
 $('in').onclick=run(()=>auth.signInWithEmailAndPassword($('email').value,$('pass').value));
@@ -15,4 +15,13 @@ $('gen').onclick=run(async()=>{const uid=await find(),A='ABCDEFGHJKLMNPQRSTUVWXY
  await db.collection('codes').doc(code).set({uid,course:'10',used:false});say('Purchase code: '+code)});
 $('add').onclick=run(async()=>{const list=JSON.parse($('json').value),b=db.batch();
  list.forEach(q=>b.set(db.collection('content').doc(),{...q,cls:'10'}));await b.commit();say(list.length+' questions save hue')});
+$('dup').onclick=run(async()=>{say('Jaanch ho rahi hai...');
+ const docs=(await db.collection('content').get()).docs, seen=new Set(), extra=[];
+ docs.sort((a,b)=>(b.data().chapter?1:0)-(a.data().chapter?1:0));
+ for(const d of docs){const q=d.data(),text=String(q.q_hi||q.q_en||'').replace(/^\s*\[[^\]]*\]/,'').toLowerCase().replace(/[\s।?.,:;'"!()-]/g,'');
+  if(!text)continue;const k=[q.cls,q.subject,text].join('|');seen.has(k)?extra.push(d.ref):seen.add(k)}
+ if(!extra.length)return say('Koi repeated question nahi mila');
+ if(!confirm(extra.length+' repeated questions hamesha ke liye delete karein?'))return say('Kuchh delete nahi hua');
+ for(let i=0;i<extra.length;i+=400){const b=db.batch();extra.slice(i,i+400).forEach(r=>b.delete(r));await b.commit()}
+ say(extra.length+' repeated questions hata diye')});
 </script></body></html>
