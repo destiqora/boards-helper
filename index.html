@@ -35,7 +35,7 @@ $('back').onclick=()=>{$('study').hidden=true;$('subjects').hidden=$('seo').hidd
 $('lang').onchange=()=>show();
 const tidy=t=>t.replace(/\\+n/g,'\n').replace(/(^|[।:.]\s*)n(?=\d{1,2}\D)/g,'$1\n').replace(/([ \t])n(?=\d{1,2}[.)])/g,'$1\n').replace(/^\s*#{1,6}\s*/gm,'');
 const card=t=>{const a=document.createElement('article');tidy(t).split('**').forEach((x,i)=>{const e=document.createElement(i%2?'b':'span');e.textContent=x;a.append(e)});return a};
-const SEC={'हिन्दी':['गद्य साहित्य का इतिहास','पद्य साहित्य का इतिहास','गद्य खंड','पद्य खंड','लेखक-कवि परिचय','संस्कृत खंड','खंडकाव्य','काव्य सौंदर्य','हिन्दी व्याकरण','संस्कृत व्याकरण','पत्र लेखन','निबंध'],
+const SEC={'हिन्दी':['गद्य साहित्य का इतिहास','पद्य साहित्य का इतिहास','गद्य खंड','पद्य खंड','लेखक-कवि परिचय','संस्कृत खंड','खण्ड काव्य','काव्य-सौन्दर्य के तत्व','हिन्दी व्याकरण','संस्कृत व्याकरण','पत्र लेखन','निबंध लेखन'],
 'English':['Reading','Writing Skills','Grammar','Translation','First Flight Prose','First Flight Poetry','Footprints Without Feet'],
 'संस्कृत':['गद्य','पद्य','आशुपाठ','व्याकरण','अनुवाद','निबंध']};
 const body=(q,l)=>card(l==='hi'?`प्र. ${q.q_hi}\nउ. ${q.a_hi}`:`Q. ${q.q_en}\nAns. ${q.a_en}`);
